@@ -1,0 +1,14 @@
+# Core dependencies required
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+
+# Note: Main fact-checker uses only Python standard library modules:
+# - re (regular expressions)
+# - difflib (string similarity)
+# - dataclasses (data structures)
+# - typing (type hints)
+
+# For production use (optional):
+# google-cloud-translate>=3.0.0  # Google Translate API
+# textblob>=0.17.1                # NLP and translations
+# nltk>=3.6                        # Natural Language Toolkit

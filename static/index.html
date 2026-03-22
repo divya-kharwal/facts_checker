@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fact Checker - Verify News Instantly</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">✓</div>
+                    <h1>Fact Checker</h1>
+                </div>
+                <div class="header-stats">
+                    <div class="header-stat">
+                        <span class="stat-value-small" id="totalPosts">0</span>
+                        <span class="stat-label-small">Checked</span>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="header-stat">
+                        <span class="stat-value-small" id="avgConfidence">0%</span>
+                        <span class="stat-label-small">Average</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Verify any news, instantly</h2>
+                <p>Check the accuracy of news, claims, and social media posts in seconds</p>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="grid-layout">
+                <section class="input-card">
+                    <form id="factCheckForm">
+                        <div class="form-wrapper">
+                            <div class="form-header">
+                                <h3>Check News</h3>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="newsInput" class="sr-only">Enter news to check</label>
+                                <textarea 
+                                    id="newsInput" 
+                                    placeholder="Paste your news or claim here..."
+                                    required
+                                    rows="6"
+                                    spellcheck="false"
+                                ></textarea>
+                                <p class="form-hint">Supports: English, Hindi, Tamil, Telugu, Gujarati</p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="toggle-label">
+                                    <input type="checkbox" id="enableMultiprocessing" checked>
+                                    <span class="toggle-text">Fast multi-processing</span>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary" id="submitBtn">
+                                <span class="btn-text">Check</span>
+                            </button>
+                        </div>
+                        
+                        <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>Analyzing...</p>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="results-card">
+                    <div class="results-wrapper">
+                        <div class="results-header">
+                            <h3>Results</h3>
+                        </div>
+                        <div id="resultsContainer" class="results-container">
+                            <div class="empty-state">
+                                <p>Your results will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="stats-section">
+                <div class="stats-wrapper">
+                    <h3>Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-box true">
+                            <div class="stat-icon">✓</div>
+                            <div class="stat-box-info">
+                                <div class="stat-box-count" id="trueCount">0</div>
+                                <div class="stat-box-label">True</div>
+                            </div>
+                        </div>
+                        <div class="stat-box false">
+                            <div class="stat-icon">✕</div>
+                            <div class="stat-box-info">
+                                <div class="stat-box-count" id="falseCount">0</div>
+                                <div class="stat-box-label">False</div>
+                            </div>
+                        </div>
+                        <div class="stat-box uncertain">
+                            <div class="stat-icon">?</div>
+                            <div class="stat-box-info">
+                                <div class="stat-box-count" id="uncertainCount">0</div>
+                                <div class="stat-box-label">Uncertain</div>
+                            </div>
+                        </div>
+                        <div class="stat-box speed">
+                            <div class="stat-icon">⚡</div>
+                            <div class="stat-box-info">
+                                <div class="stat-box-count" id="rps">0</div>
+                                <div class="stat-box-label">Requests/s</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features">
+                <h3>Why Fact Checker</h3>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🌍</div>
+                        <h4>Multiple Languages</h4>
+                        <p>Built for global audiences with support for 5+ languages</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <h4>Instant Results</h4>
+                        <p>Get verification results in milliseconds</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🎯</div>
+                        <h4>Confidence Scores</h4>
+                        <p>Clear transparency with accuracy percentages</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔒</div>
+                        <h4>Privacy Protected</h4>
+                        <p>No data stored. Your information stays private</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Fact Checker</p>
+            <button class="link-btn" onclick="showAPIInfo()">API Documentation</button>
+        </div>
+    </footer>
+
+    <div id="apiModal" class="modal" style="display: none;">
+        <div class="modal-overlay" onclick="closeAPIInfo()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAPIInfo()">×</button>
+            <h3>API Documentation</h3>
+            <div class="api-docs">
+                <h4>POST /check</h4>
+                <p>Verify news posts for factual accuracy</p>
+                <pre><code>{
+  "posts": ["Your news here"],
+  "use_multiprocessing": true
+}</code></pre>
+                <h4>GET /metrics</h4>
+                <p>Get system statistics</p>
+                <h4>GET /health</h4>
+                <p>Health check endpoint</p>
+                <p><a href="/docs" target="_blank" class="doc-link">Full API Documentation →</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
